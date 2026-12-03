@@ -181,4 +181,35 @@ public class QueueTest extends TestCase {
         assertTrue(queue.isEmpty());
         assertEquals(0, queue.size());
     }
+
+    public void testPriorityPeek()
+    {
+        Print_Job low= new Print_Job(2, "A", "Low", 1);
+        Print_Job high= new Print_Job(2, "B", "High", 3);
+        queue.enqueue(low);
+        queue.enqueue(high);
+
+        assertEquals(high, queue.peek());
+        assertEquals(2, queue.size());
+    }
+
+    public void testPriorityRear()
+    {
+        Print_Job high= new Print_Job(2, "A", "High", 3);
+        Print_Job normal= new Print_Job(2, "B", "Normal", 2);
+        Print_Job low= new Print_Job(2, "C", "Low", 1);
+
+        queue.enqueue(high);
+        queue.enqueue(normal);
+        queue.enqueue(low);
+
+        assertEquals(3, queue.size());
+        assertEquals(high, queue.dequeue());
+        assertEquals(normal, queue.dequeue());
+        assertEquals(low, queue.dequeue());
+        assertTrue(queue.isEmpty());
+    
+    }
+
+
 }
