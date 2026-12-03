@@ -113,7 +113,7 @@ public class Main {
                 return;
             default:
                 view.showMessage("Invalid option. Enter 0, 1, 2, 3, 4, or 5.");
-                break;
+                return;
         }
 
         if (random.nextDouble() < NEW_JOB_CHANCE) {
@@ -178,6 +178,9 @@ public class Main {
         }
         else if (nextJob == null) {
             view.showMessage("There are no pending print jobs.");
+        }
+        else if (printer.getCurrentInk() < nextJob.getPages()) {
+            view.showMessage("Not enough ink. Refill ink before printing.");
         }
         else {
             view.showMessage("Not enough paper. The next job needs " + nextJob
