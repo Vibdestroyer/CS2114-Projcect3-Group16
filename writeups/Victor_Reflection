@@ -1,3 +1,7 @@
 Throughout the implementation of this project we made only a few revisions as most of our main ideas where how we invisioned the project ot look like. The view changes we did make revoled around adding features such as adding a text_Reader in order to have descriptions and names for certain print jobs.
 
 Seperation of concerns to me means seperation of code. This is the main implementation we used for this project of seperating the view from the controller and the model. This keeps the code neat and organized and also allows for ease of access to changes later on. This seperation was especially helpful after we went to implement our stretch goals. This was because adding a small feature like ink had just a few places to add onto just adding ink to the Printer class and then making sure thats reflected in the view. This seperation easily breaks down any new addition into 3 simple steps.
+
+Keeping the model and view seperate made it easy to contain one view class which whole purpose was to display the model. This made it especially easy to implement stretch goals as it broke down the steps into implement stretch goal in model and thne reflect that new implementation ni the view.
+
+The D4 feature revealed that the design made adding code very easy to implement. The only downside to this model/view seperation is its more code in more place to add.
