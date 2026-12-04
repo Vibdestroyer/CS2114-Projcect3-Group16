@@ -35,8 +35,6 @@ Printing requires sufficient paper, sufficient ink, and a printer that is not ja
 
 Skipping a job does not use paper.
 
-The player loses if the number of jobs pending is above 15.
-
 # Program Structure
 The project separates the printer's internal logic from user interaction.
 
@@ -98,6 +96,15 @@ Players can select option 5 to refill ink to 100 units.
 We also added automated tests to verify ink consumption, refilling, and insufficient-ink behavior.
 
 ## Testing
+How to run the Tests
+1. Open the project in VS Code with the Extension Pack for Java installed. 
+2. Ensure the needed JUnit dependencies needed are configured in the project.
+3. Compile the Java source and test files.
+4. Open the Testing Panel in VS Code. 
+5. Select run all tests to execute all tests.
+6. Review the tests to verify all tests pass.
+
+The automated model tests can run independently of the console interface.
 
 ## Testing
 
@@ -239,23 +246,25 @@ class and test file in the Print Panic project.
 
 | File | Team Member(s) | Contributions |
 |------|----------------|---------------|
-| Main.java | [Victor] | Wrote and revised the main game logic and controller. |
+| Main.java | [Victor, Madison] | Implemented and revised the controller, game logic, and additional menu actions. |
 | MainTest.java | [Chris] | Wrote and revised the main game testing logic. |
-| Printer.java | [Victor] | Implemented and tested printer operations, paper management, and jams. |
-| Printer_View.java | [Victor] | Created and reviewed the console interface and user input handling. |
+| Printer.java | [Victor, Madison] |  Implemented printer operations, paper management, printer jams, and ink management. |
+| Printer_View.java | [Victor, Madison] | Implemented and revised the console interface to display printer status and updated menu options. |
 | Printer_ViewTest.java | [Chris, Madison] | Created and revised the testing methods and logic for Printer_View. |
-| Queue.java | [Victor] | Implemented the linked queue and FIFO operations. |
-| Print_Job.java | [Victor] | Created and tested the print job class and its methods. |
-| Text_Reader.java | [Victor] | Implemented file reading and random print job generation. |
+| Queue.java | [Victor, Madison] | Queue.java Implemented the linked queue and revised enqueue() to support priority ordering while maintaining FIFO for equal priorities. |
+| Print_Job.java | [Victor] | Implemented print job properties and added support for priority values. |
+| Text_Reader.java | [Victor] |  Implemented file reading and random print job generation, including priority assignments. |
 | Text_ReaderTest.java | [Chris, Madison] | Created and revised the testing logic for Text_Reader. |
-| QueueTest.java | [Madison, Chris] | Wrote and ran tests for queue operations and edge cases, revisions for better test coverage. |
-| PrinterTest.java | [Madison, Chris] | Wrote and ran tests for printer functionality, revisions for better test coverage. |
+| QueueTest.java | [Madison, Chris] | Wrote and revised tests for queue operations, priority ordering, equal-priority jobs, and edge cases. |
+| PrinterTest.java | [Madison, Chris] | Wrote and revised tests for printer operations, ink consumption, refilling, and insufficient resources. |
 | Print_JobTest.java | [Chris] | Wrote and ran tests for print job behavior. |
 | README.md | Madison, Chris | Drafted and organized project documentation. |
 
 
 # Gen AI disclosure
+Since D4, our team has used generative AI in the following ways:
+
 1. Victor-used GenAi to help write and revise code.
 2. Chris- Used GenAI to fix test methods and understand where they were failing.
-3. Madison- Used GenAI to fix test file issues and why mine were not correctly running, and distinguish what needed to go on the readme.
+3. Madison- Used GenAI to troubleshoot test execution issues, review test coverage, organize README documentation, and refine presentation content.
 
