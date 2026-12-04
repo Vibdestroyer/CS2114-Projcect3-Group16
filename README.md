@@ -2,7 +2,7 @@
 # Print Panic 
 Print Panic is a console game derived from the concepts of a printer- the player manages a printer while also trying to prevent a growing load of print jobs. The player has to print the jobs in order of each other, refill paper when needed, and is responsible for clearing printer jams as well as managing the order of pending jobs.
 
-The original program used a linked queue to process print jobs in first-in, first-out (FIFO) order. For Project 4, we updated the queue to support priority-based printing. Each print job contains a requester, number of pages, description, and priority level.
+The original program used a linked queue to process print jobs in first-in, first-out (FIFO) order. For Deliverable 4, we updated the queue to support priority-based printing. Each print job contains a requester, number of pages, description, and priority level.
 
 New jobs and printer jams will take place randomly as part of the game, requiring the player to manage limited paper resources and also keep track of the pending jobs to be completed.
 
@@ -50,9 +50,9 @@ The project separates the printer's internal logic from user interaction.
 
 The Printer and Queue classes do not depend on Printer_View, allowing the model to be tested on its own.
 
-# Project 4: Priority Queue Feature
+# D4 Priority Queue Feature
 
-For Project 4, we updated Print Panic by implementing a priority queue for print jobs.
+For Deliverable 4, we updated Print Panic by implementing a priority queue for print jobs.
 
 Previously, jobs were processed in the order they arrived using a FIFO queue. With the new feature, each print job is assigned a priority level that determines its position in the queue.
 
@@ -106,8 +106,6 @@ How to run the Tests
 
 The automated model tests can run independently of the console interface.
 
-## Testing
-
 Our project includes automated tests for the core model classes:
 
 - `QueueTest.java` tests queue operations, priority ordering, and edge cases.
@@ -118,11 +116,11 @@ We manually tested the game through the console to verify that user actions corr
 
 We verified that ink decreases after printing and that the game runs with the updated ink management feature.
 
-Before final submission, we will verify complete normal and bad-input coverage for each core model method, including interleaved enqueue and dequeue operations.
+The automated test suite has normal and bad input cases for our main model methods, such as enqueue and dequeue operations.
 
 The automated model tests do not require the console interface to run.
 
-## What is left to finish the MVP?
+## What is left to finish the MVP? (void now that deliverable is complete)
 
 1. Verify that invalid menu input is handled without crashing.
 2. Make sure test coverage is sufficient and meets rubric criteria.
@@ -155,9 +153,10 @@ Our implementation expanded beyond the original FIFO queue by introducing priori
 
 We also added tests for ink consumption, refilling, and insufficient ink. These tests help verify that printer resources are updated correctly and that jobs cannot print when the required resources are unavailable.
 
-### What Still Needs Improvement
+### Future Improvements
 
-Before the final submission, we need to verify that all required normal and bad-input cases are covered by automated tests. We also need to confirm that the complete game handles invalid menu input and other edge cases without crashing.
+Future improvements could include expanding automated test coverage and introducing additonal paper types we had mentioned earlier in our deliverables previously. Separating resource managing from printer.java could also make future features easier to implement and test independently.
+
 
 ### How We Could Make Future Changes Easier
 
@@ -169,7 +168,7 @@ This would allow us to introduce additional resources, such as different paper t
 For our final build, we plan to focus on making sure the priority queue works the way it should with the rest of the printer simulation. Cosmetic fixes with allowing the user to add jobs and assign priorities to jobs in the queue.
 
 
-# Remaining work for the final build
+# Remaining work for the final build (void now for final deliverable, already have completed)
 Our remaining priorities are:
 1. Verify the priority queue processes jobs and preserves arrival order when jobs have = priorities
 2. Complete automated tests for normal and bad-input cases across the core model methods.
@@ -189,7 +188,7 @@ Time	Demonstration
 
 
 # Your change feature.
-For project 4, we updated Print Panic by implementing a priority queue for print jobs. Before, they were proceesed in the order they arrived using a first in, first out queue. With the new feature added, print jobs are assigned to a priority level that will decide when they are going to be printed. 
+For project 3, we updated Print Panic by implementing a priority queue for print jobs. Before, they were proceesed in the order they arrived using a first in, first out queue. With the new feature added, print jobs are assigned to a priority level that will decide when they are going to be printed. 
 
 Jobs with the same level of priority are still printed in the order they arrived. To implement this feature, we updated the Print_Job class to 
 store a priority value and we changed the enqueue() method in Queue.java to insert jobs in order of priority. We changed Text_Reader.java to create random priority levels for new print jobs. 
@@ -198,46 +197,22 @@ This feature will make the printer simulation more realistic, because documents 
 
 A future improvement would be to separate consumable resources such as paper and ink into their own resource-management component. This would allow us to introduce additional resources without repeatedly modifying the Printer class.
 
-# Which stretch goals will you attempt?
+# Implemented and Deferred Features
 Implemented:
 
-Priority-based printing
-
-Skip-and-requeue functionality
-
-Ink management and refilling
+-Priority-based printing
+-Skip-and-requeue functionality
+-Ink management and refilling
 
 Deferred:
+-Different paper types, including standard, glossy, and cardstock
 
-Different paper types, including standard, glossy, and cardstock
-
-We decided to prioritize completing and testing our existing features rather than adding additional complexity before the final submission.
+We decided to prioritize completing and testing our existing features rather than adding additional complexity for the final submission.
 
 
-**Deferred Features:**
-Different paper types are not required for the MVP. These features will only be considered after the core game and primary change feature are done.
-
-We considered adding standard, glossy, and cardstock paper but prioritized completing and testing our existing features.
-
-# Team Responsibilities
-
-# Team Member
-
-# Remaining Responsibilities
-
-Victor
-
-Verify printer functionality, priority queue behavior, and controller/view integration
-
-Chris
-
-Review test coverage and help resolve failing tests
-
-Madison
-
-Verify bad-input testing, review automated tests, update the README, and prepare the demonstration
-
-Each team member will review the final project before submission.
+# All Team Members:
+1. Verify bad-input testing, review automated tests, update the README, and prepare the demonstration
+2. Each team member reviewed the final project before submission.
 
 
 # Attribution
